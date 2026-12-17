@@ -36,7 +36,7 @@ from .firefox_paths import FirefoxPack
 log = logging.getLogger("firefox_details")
 
 class FirefoxAppDetails:
-    """
+    """ DEPRECATED
     name: proper, capitalized name of the app. i.e. 'Firefox' or 'Thunderbird
     options: theme options that the user can modify from the page GUI
     """
@@ -114,7 +114,8 @@ class FirefoxAppDetails:
         return self.theme_folder
 
     def get_download_path_info(self) -> tuple:
-        """Returns a tuple of ([download cache path], [app folder], [theme files folder])
+        """ DEPRECATED
+        Returns a tuple of ([download cache path], [app folder], [theme files folder])
 
         Join these together to get the full path to the theme files for installation.
         """
