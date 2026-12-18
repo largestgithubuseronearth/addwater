@@ -94,9 +94,7 @@ class Backend:
         if not profile:
             return InstallStatus.FAILURE
 
-        # FIXME this path stuff sucks
-        result = self.app_details.get_download_path_info()
-        theme_path = join(result[0], result[1], result[2])
+        theme_path = self.app_details.get_theme_location()
 
         # Prep options for pref handler if full install
         if full_install:
@@ -132,9 +130,8 @@ class Backend:
     """Online Actions"""
 
     def update_theme(self) -> Enum:
-        status = self.online_manager.get_updates_online(
-            self.get_installed_version(),
-            self.app_details.get_download_path_info(),
+        status = self.online_manager.update_theme(
+            self.get_installed_version(), self.app_details.get_theme_location()
         )
 
         self.set_installed_version(self.get_update_version())
