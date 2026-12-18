@@ -1,12 +1,11 @@
-import os
-import pytest
 import shutil
 import sys
-
-from os.path import exists
 from pathlib import Path
 
+import pytest
+
 from . import suite
+
 sys.path.insert(1, suite.pkgdatadir)
 
 from addwater.model.paths import *

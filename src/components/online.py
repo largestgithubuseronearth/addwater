@@ -45,7 +45,7 @@ class OnlineStatus(Enum):
     OTHER_ERROR = 1024
 
 
-# Rename to "SimpleGithubDownloader" or something
+# TODO Rename to "SimpleGithubDownloader" or something
 class OnlineManager:
     """A simple Github release downloader.
     :theme_url: URL to the theme's Github repo"""
