@@ -72,7 +72,8 @@ class OnlineManager:
         # Check for a new update
         try:
             update_info = self.get_release_info(self.theme_url)
-        except NetworkException:
+        except requests.RequestException:
+            log.exception("failed to get github release info:")
             return OnlineStatus.DISCONNECTED
 
         calls_left = update_info["ratelimit_remaining"]
@@ -117,11 +118,7 @@ class OnlineManager:
         """
         HEADERS = self.headers + {"Accept": "application/vnd.github+json"}
 
-        try:
-            response = requests.get(gh_url, headers=HEADERS, timeout=10)
-        except requests.RequestException:
-            log.exception("failed to get release info:")
-            raise NetworkException("failed to connect to Github")
+        response = requests.get(gh_url, headers=HEADERS, timeout=10)
 
         api_calls_left = int(response.headers["x-ratelimit-remaining"])
         try:
@@ -178,14 +175,3 @@ def extract_tarball(tarball: Path, dest: Path) -> None:
 
     return out
 
-
-
-class NetworkException(Exception):
-    pass
-
-
-class OnlineManagerError(Exception):
-    pass
-
-class ExtractionException(Exception):
-    pass
