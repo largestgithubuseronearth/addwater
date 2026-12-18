@@ -45,8 +45,7 @@ class OnlineStatus(Enum):
     OTHER_ERROR = 1024
 
 
-# TODO Rename to "SimpleGithubDownloader" or something
-class OnlineManager:
+class GithubReleaseUpdater:
     """A simple Github release downloader.
     :theme_url: URL to the theme's Github repo"""
 
@@ -116,7 +115,8 @@ class OnlineManager:
         :gh_url: fully-qualified url to a github api releases endpoint
         Returns: dict("version", Version; "ratelimit_remaining", int; "tarball_url", str)
         """
-        HEADERS = self.headers + {"Accept": "application/vnd.github+json"}
+        HEADERS = self.headers
+        HEADERS["Accept"] = "application/vnd.github+json"
 
         response = requests.get(gh_url, headers=HEADERS, timeout=10)
 
@@ -138,10 +138,11 @@ class OnlineManager:
         return release_info
 
     def download_tarball(self, tarball_url: str) -> None:
-        HEADERS = self.headers + {"Accept": "application/vnd.github.x-gzip+json"}
-        TARBALL = aw_tmp_dir() / "download.tar.gz"
+        HEADERS = self.headers
+        HEADERS["Accept"] = "application/vnd.github.x-gzip+json"
 
         response = requests.get(tarball_url, headers=HEADERS, timeout=10)
+        TARBALL = aw_tmp_dir() / "download.tar.gz"
         with open(file=TARBALL, mode="wb") as file:
             file.write(response.content)
         log.debug("Successfully downloaded release from Github")
