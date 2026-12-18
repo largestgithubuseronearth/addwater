@@ -22,7 +22,7 @@ from enum import Enum
 from os.path import join
 
 from addwater.apps.firefox import FirefoxAppDetails, FirefoxPack
-from addwater.components import InstallManager, InstallStatus, OnlineManager
+from addwater.components import InstallManager, InstallStatus, GithubReleaseUpdater
 from addwater.model import AppProfile, ThemePrefGroup
 from gi.repository import Gio
 from packaging.version import Version
@@ -59,7 +59,7 @@ class Backend:
         )
 
         theme_url = app_details.get_info_url()
-        online_manager = OnlineManager(theme_url)
+        online_manager = GithubReleaseUpdater(theme_url)
 
         firefox_backend = Backend(
             app_details=app_details,
@@ -72,7 +72,7 @@ class Backend:
         self,
         app_details: type[FirefoxAppDetails],
         install_manager: type[InstallManager],
-        online_manager: type[OnlineManager],
+        online_manager: type[GithubReleaseUpdater],
     ) -> None:
         self.app_details = app_details
         self.install_manager = install_manager
