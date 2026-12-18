@@ -25,7 +25,7 @@ from pathlib import Path
 
 from addwater import info
 from addwater.model import AppProfile, ThemePrefGroup
-from addwater.model.paths import aw_cache_dir
+from addwater.model.paths import aw_cache_dir, ensure_exists
 from gi.repository import Gio
 from packaging.version import Version
 
@@ -36,7 +36,7 @@ from .firefox_paths import FirefoxPack
 log = logging.getLogger("firefox_details")
 
 class FirefoxAppDetails:
-    """
+    """ DEPRECATED
     name: proper, capitalized name of the app. i.e. 'Firefox' or 'Thunderbird
     options: theme options that the user can modify from the page GUI
     """
@@ -56,15 +56,10 @@ class FirefoxAppDetails:
         "https://api.github.com/repos/rafaelmardojai/firefox-gnome-theme/releases"
     )
 
-    # TODO just save the unzipped download in /tmp/ and then unzip into addwater/cache
-    # TODO make these into Paths, not PathLike strs
-    save_to = aw_cache_dir() / "themes"
-    app_folder = "firefox"
-    theme_folder = "firefox-gnome-theme"
-    full_path = join(save_to, app_folder, theme_folder)
+    theme_folder = aw_cache_dir() / "themes" / "firefox" / "firefox-gnome-theme"
 
     def __init__(self) -> None:
-        self.save_to.mkdir(exist_ok=True, parents=False)
+        ensure_exists(self.theme_folder)
         self.settings = self.get_new_gsettings()
 
         version = Version(self.settings.get_string("installed-version"))
@@ -110,18 +105,13 @@ class FirefoxAppDetails:
         schema_id = info.APP_ID + "." + self.get_name()
         return Gio.Settings(schema_id=schema_id)
 
+    # TODO this is used by uninstaller but that sucks.
+    # find another way to do that
     def get_theme_folder_name(self) -> str | Path:
+        return "firefox-gnome-theme"
+
+    def get_theme_location(self) -> Path:
         return self.theme_folder
-
-    def get_download_path_info(self) -> tuple:
-        """Returns a tuple of ([download cache path], [app folder], [theme files folder])
-
-        Join these together to get the full path to the theme files for installation.
-        """
-        return (self.save_to, self.app_folder, self.theme_folder)
-
-    def get_full_theme_path(self) -> str:
-        return self.full_path
 
     def get_name(self) -> str:
         return self.name

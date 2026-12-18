@@ -22,7 +22,7 @@ from enum import Enum
 from os.path import join
 
 from addwater.apps.firefox import FirefoxAppDetails, FirefoxPack
-from addwater.components import InstallManager, InstallStatus, OnlineManager
+from addwater.components import InstallManager, InstallStatus, GithubReleaseUpdater
 from addwater.model import AppProfile, ThemePrefGroup
 from gi.repository import Gio
 from packaging.version import Version
@@ -59,7 +59,7 @@ class Backend:
         )
 
         theme_url = app_details.get_info_url()
-        online_manager = OnlineManager(theme_url)
+        online_manager = GithubReleaseUpdater(theme_url)
 
         firefox_backend = Backend(
             app_details=app_details,
@@ -72,7 +72,7 @@ class Backend:
         self,
         app_details: type[FirefoxAppDetails],
         install_manager: type[InstallManager],
-        online_manager: type[OnlineManager],
+        online_manager: type[GithubReleaseUpdater],
     ) -> None:
         self.app_details = app_details
         self.install_manager = install_manager
@@ -94,9 +94,7 @@ class Backend:
         if not profile:
             return InstallStatus.FAILURE
 
-        # FIXME this path stuff sucks
-        result = self.app_details.get_download_path_info()
-        theme_path = join(result[0], result[1], result[2])
+        theme_path = self.app_details.get_theme_location()
 
         # Prep options for pref handler if full install
         if full_install:
@@ -132,9 +130,8 @@ class Backend:
     """Online Actions"""
 
     def update_theme(self) -> Enum:
-        status = self.online_manager.get_updates_online(
-            self.get_installed_version(),
-            self.app_details.get_download_path_info(),
+        status = self.online_manager.update_theme(
+            self.get_installed_version(), self.app_details.get_theme_location()
         )
 
         self.set_installed_version(self.get_update_version())

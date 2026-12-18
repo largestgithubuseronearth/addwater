@@ -20,13 +20,15 @@
 
 import logging
 import os
-import shutil
 import tarfile
 from enum import Enum
-from os.path import exists, join
+from os.path import exists
+from pathlib import Path
+from typing import ClassVar
 
 import requests
 from addwater import info
+from addwater.model.paths import aw_tmp_dir, ensure_exists
 from packaging.version import Version
 
 log = logging.getLogger("online_manager")
@@ -35,216 +37,99 @@ log = logging.getLogger("online_manager")
 # TODO make this handle requests asynchronously and use callbacks to report the status
 # This would allow the app to launch instantly, even if internet speed is poor
 
+class OnlineStatus(Enum):
+    NO_UPDATE = 0
+    UPDATED = 1
+    DISCONNECTED = 2
+    RATELIMITED = 3
+    OTHER_ERROR = 1024
 
-class OnlineManager:
-    """Handles everything to do with polling for theme updates and downloading
-    release packages. It will also handle prepping those releases for the installer to use.
 
-    Args:
-        theme_url: URL to the theme's Github repo
+class GithubReleaseUpdater:
+    """A simple Github release downloader.
+    :theme_url: URL to the theme's Github repo"""
 
-    """
+    # TODO should update API usage here if possible
+    headers: ClassVar = {"X-Github-Api-Version": "2022-11-28",
+                         "User-Agent": (info.APP_ID + "/" + info.VERSION)}
 
     update_version: Version
     theme_url: str
 
     def __init__(self, theme_url: str) -> None:
-        log.debug("online manager is now alive")
         self.theme_url = theme_url
 
-    """PUBLIC METHODS"""
+    def update_theme(self, installed_version: Version, dest: Path) -> OnlineStatus:
+        """Check for versions greater than [installed_version] and if available,
+        downloads and extracts it to the [dest] path.
 
-    def get_updates_online(self, installed_version: Version, path_info: tuple) -> Enum:
-        """Check for updates and if one is available, download and install it.
-
-        Args:
-            installed_version: Currently installed version to compare against update.
-            path_info: Where to download the update files to.
-        """
-        log.info("Checking for updates...")
+        :installed_version: Current theme version to compare releases to.
+        :dest: Path to place extracted theme files in"""
+        log.info("checking for updates...")
         self.update_version = installed_version
 
+        # Check for a new update
         try:
-            update_info = self._get_release_info(self.theme_url)
-        except NetworkException:
+            update_info = self.get_release_info(self.theme_url)
+        except requests.RequestException:
+            log.exception("failed to get github release info:")
             return OnlineStatus.DISCONNECTED
 
-        # Decide whether we need to update or not
         calls_left = update_info["ratelimit_remaining"]
-        if self._is_ratelimit_exceeded(calls_left):
-            log.warning("rate limiting self to avoid angering Github")
+        if ratelimit_exceeded(calls_left):
+            log.warning("approaching Github rate limit")
             return OnlineStatus.RATELIMITED
 
-        files_downloaded = exists(join(path_info[0], path_info[1], path_info[2]))
+        if not (update_info["version"] > installed_version) and destination_exists(dest):
+            log.info("no update available")
+            return OnlineStatus.NO_UPDATE
 
-        if (
-            self._is_update_available(update_info["version"], installed_version)
-            or not files_downloaded
-        ):
-            log.info("update available. getting it now...")
-            self.update_version = update_info["version"]
-            return self._begin_download(path_info, update_info["tarball_url"])
+        # Download and extract theme release
+        ensure_exists(dest)
+        log.info("update available. getting it now...")
+        self.update_version = update_info["version"]
 
-        log.info("no update available")
-        return OnlineStatus.NO_UPDATE
+        try:
+            tarball = self.download_tarball(update_info["tarball_url"])
+        except requests.ConnectionError:
+            log.exception("connection error:")
+            return OnlineStatus.DISCONNECTED
+        except requests.RequestException:
+            log.exception()
+            return OnlineStatus.OTHER_ERROR
 
-    def get_update_version(self) -> None:
+        try:
+            extract_tarball(tarball, dest)
+        except (FileNotFoundError, tarfile.TarError):
+            log.exception("release tarball couldn't be extracted:")
+            return OnlineStatus.OTHER_ERROR
+
+        return OnlineStatus.UPDATED
+
+    def get_update_version(self) -> Version:
         return self.update_version
 
-    """PRIVATE METHODS"""
+    def get_release_info(self, gh_url: str) -> dict[Version, int, str]:
+        """Check if a new release of the theme is available
 
-    def _begin_download(self, path_info: str, tarball_url: str) -> Enum:
-        # Update if necessary
-        # TODO simplify to just pass the path info into get_release
-        base_path = join(path_info[0], path_info[1])
-        final_name = path_info[2]
-        try:
-            self._get_release(
-                base_path=base_path, final_name=final_name, tarball_url=tarball_url
-            )
-        except NetworkException:
-            return OnlineStatus.DISCONNECTED
-        except ExtractionException as err:
-            log.exception(err)
-            return OnlineStatus.OTHER_ERROR  # TODO handle this error better
-        else:
-            return OnlineStatus.UPDATED
-
-    def _get_release(self, base_path: str, final_name: str, tarball_url: str) -> None:
-        """Download and prep a theme release for installati
-
-        Args:
-            base_name: the naming convention for the download zipfile and extracted path
-            final_path: naming convention for the resulting theme files. As of now,
-                    this is '{app_name}-gnome-theme'. This means you can find the theme
-                    folder at "{base-name}-extracted/{final_path}"
+        :gh_url: fully-qualified url to a github api releases endpoint
+        Returns: dict("version", Version; "ratelimit_remaining", int; "tarball_url", str)
         """
-        zipfile = f"{base_path}.tar.gz"
-        extract_path = f"{base_path}"
-        final_path = join(extract_path, final_name.lower())
+        HEADERS = self.headers
+        HEADERS["Accept"] = "application/vnd.github+json"
 
-        log.info("Getting release...")
-
-        if not exists(zipfile) or not exists(extract_path):
-            try:
-                self._download_tarball(tarball_url, zipfile)
-            except (requests.RequestException, requests.ConnectionError) as err:
-                log.exception(err)
-                raise NetworkException(err)
-
-        try:
-            shutil.rmtree(final_path)
-        except FileNotFoundError:
-            pass
-
-        try:
-            self._extract_tarball(zipfile, extract_path)
-        except (FileNotFoundError, tarfile.TarError):
-            raise ExtractionException("theme files failed to extract")
-
-        # rename inner folder
-        self._rename_theme_folder(extract_path, final_name)
-
-        log.info("Update files downloaded and ready to install.")
-
-    @staticmethod
-    def _download_tarball(dl_url: str, result: str) -> None:
-        """Download file and write to a file
-
-        Args:
-            dl_url: url to the file to download
-            result: path to write the contents of the downloaded file
-        """
-        if exists(result):
-            log.debug("Already downloaded this release. Skipping download.")
-            return
-
-        headers = {
-            "X-Github-Api-Version": "2022-11-28",
-            "User-Agent": (info.APP_ID + "/" + info.VERSION),
-            "Accept": "application/vnd.github.x-gzip+json",  # Note: I'm not sure if this is an acceptable way to do it'
-        }
-        response = requests.get(dl_url, headers=headers, timeout=10)
-
-        with open(file=result, mode="wb") as file:
-            file.write(response.content)
-
-        log.debug("Successfully downloaded release from Github")
-
-    @staticmethod
-    def _extract_tarball(zipfile_path: str, result_path: str) -> None:
-        """Extracts tar.gz files. It's important to know that this destroys the tar after the extraction is done.
-
-        Args:
-            zipfile_path: input tar.gz file to unzip
-            result_path: resulting extracted directory
-        """
-
-        if not exists(zipfile_path):
-            raise FileNotFoundError(
-                "Zipfile does not exist to be extracted. It must have been lost since downloading it"
-            )
-
-        with tarfile.open(zipfile_path) as tf:
-            tf.extractall(path=result_path, filter="data")
-        log.debug(f"Successfully unzipped the file to {result_path}")
-
-        os.remove(zipfile_path)
-        log.debug(f"Deleted {zipfile_path}")
-
-    @staticmethod
-    def _rename_theme_folder(parent_dir: str, new_name: str) -> None:
-        """Renames the inner folder of the release to be easy to find later."""
-        final_path = join(parent_dir, new_name)
-        if not exists(parent_dir):
-            raise FileNotFoundError("Rename failed. Parent folder does not exist.")
-        if exists(final_path):
-            log.debug("Inner file is already properly named. Skipping rename step.")
-            return
-
-        with os.scandir(path=parent_dir) as scan:
-            for each in scan:
-                if each.name.startswith("rafaelmardojai"):
-                    old_path = join(parent_dir, each.name)
-                    os.rename(old_path, final_path)
-        log.debug("Successfully renamed inner folder")
-
-    @staticmethod
-    def _get_release_info(gh_url: str) -> dict:
-        """Poll Github url and check if a new release of the theme is available
-
-        Args:
-            gh_url: fully-qualified url to a github api releases endpoint
-        Returns:
-            release_info: dict including "version" as int, "ratelimit_remaining" as int, and "tarball_url" as str
-        """
-        # TODO If you can check Firefox version easily, check that before polling GH
-
-        headers = {
-            "X-Github-Api-Version": "2022-11-28",
-            "User-Agent": (info.APP_ID + "/" + info.VERSION),
-            "Accept": "application/vnd.github+json",
-        }
-        try:
-            response = requests.get(gh_url, headers=headers, timeout=10)
-        except requests.RequestException as err:
-            # TODO use specific exceptions to handle being disconnected. It'll
-            # 	be more helpful if the issue isn't just being offline but an API or
-            # 	programmer error
-            log.exception(err)
-            raise NetworkException("failed to connect to Github")
+        response = requests.get(gh_url, headers=HEADERS, timeout=10)
 
         api_calls_left = int(response.headers["x-ratelimit-remaining"])
         try:
             latest_release = response.json()[0]
             version = Version(latest_release["tag_name"])
             tarball_url = latest_release["tarball_url"]
-        except requests.JSONDecodeError as err:
-            log.exception(err)
+        except requests.JSONDecodeError:
+            log.exception("failed to decode JSON:")
             version = None
             tarball_url = None
 
-        # TODO make this a tuple instead for easy unpacking
         release_info = {
             "version": version,
             "ratelimit_remaining": api_calls_left,
@@ -252,36 +137,42 @@ class OnlineManager:
         }
         return release_info
 
-    @staticmethod
-    def _is_ratelimit_exceeded(api_calls_left: int) -> bool:
-        # TODO improve this?
+    def download_tarball(self, tarball_url: str) -> None:
+        HEADERS = self.headers
+        HEADERS["Accept"] = "application/vnd.github.x-gzip+json"
 
-        # Maybe set the time and api calls remaining in gsettings. There is
-        # only a warning and no mechanism stopping user from continuing to spam.
-        CHOSEN_LIMIT = 10
-        log.debug(f"Remaining Github API calls for the next hour: {api_calls_left}")
-        return bool(api_calls_left < CHOSEN_LIMIT)
+        response = requests.get(tarball_url, headers=HEADERS, timeout=10)
+        TARBALL = aw_tmp_dir() / "download.tar.gz"
+        with open(file=TARBALL, mode="wb") as file:
+            file.write(response.content)
+        log.debug("Successfully downloaded release from Github")
 
-    @staticmethod
-    def _is_update_available(new: Version, current: Version) -> bool:
-        return new > current
+        return TARBALL
 
+def destination_exists(dest: Path) -> bool:
+    """Ensure the directory exists and isn't empty"""
+    return exists(dest) and dest.is_dir(follow_symlinks=False) and (len(os.listdir(dest)) > 0)
 
-class OnlineStatus(Enum):
-    NO_UPDATE = 0
-    UPDATED = 1
-    DISCONNECTED = 2
-    RATELIMITED = 3
-    OTHER_ERROR = 4
+def ratelimit_exceeded(api_calls_left: int) -> bool:
+    CHOSEN_LIMIT = 10
+    log.debug(f"Remaining Github API calls for the next hour: {api_calls_left}")
+    return bool(api_calls_left < CHOSEN_LIMIT)
 
+def update_available(new: Version, current: Version) -> bool:
+    return new > current
 
-class NetworkException(Exception):
-    pass
+def extract_tarball(tarball: Path, dest: Path) -> None:
+    if not exists(tarball):
+        return FileNotFoundError(f"tarball doesn't exist: {tarball}")
 
+    with tarfile.open(tarball) as tf:
+        folder = next(m.name for m in tf.members if m.name.startswith("rafaelmardojai-firefox-gnome-theme-"))
+        tf.extractall(path=(aw_tmp_dir() / "extracted"), filter="data")
 
-class OnlineManagerError(Exception):
-    pass
+    out = aw_tmp_dir() / "extracted" / folder
+    out = out.replace(dest)
 
+    log.debug(f"Successfully unzipped the file to {out}")
 
-class ExtractionException(Exception):
-    pass
+    return out
+

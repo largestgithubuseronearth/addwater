@@ -64,6 +64,12 @@ def aw_cache_dir() -> Path:
 
     return ensure_exists(Path(path) / 'addwater')
 
+def aw_tmp_dir() -> Path:
+    if in_flatpak:
+        return ensure_exists(aw_cache_dir() / '..' / 'tmp')
+
+    return ensure_exists(Path("/tmp") / 'addwater')
+
 def ensure_exists(path: Path | PathLike) -> Path:
     """Ensure a Path already exists in the filesystem"""
     new = Path(path).expanduser()

@@ -19,7 +19,7 @@
 
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from os.path import join
 
 from addwater import info
@@ -106,7 +106,7 @@ class Window(Adw.ApplicationWindow):
     def on_about_action(self, *_args: list) -> None:
         """Callback for the app.about action."""
         # Grab log info for debug info page
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        now = datetime.now(UTC).strftime("%Y-%m-%d")
         CURRENT_LOGFILE = join(log_dir(), f"addwater_{now}.log")
         with open(file=CURRENT_LOGFILE, mode="r", encoding="utf-8") as f:
             db_info = f.read()

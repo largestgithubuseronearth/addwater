@@ -25,7 +25,7 @@
 import logging
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from addwater.info import PROFILE, VERSION
@@ -40,7 +40,7 @@ def log_dir() -> Path:
 def init_logs() -> None:
     """Set up logging system"""
     try:
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        now = datetime.now(UTC).strftime("%Y-%m-%d")
         CURRENT_LOGFILE = log_dir() / f"addwater_{now}.log"
 
         file_handler = logging.FileHandler(CURRENT_LOGFILE)
@@ -69,9 +69,9 @@ def init_logs() -> None:
             time = datetime.strptime(
                 each.name,
                 "addwater_%Y-%m-%d.log",
-            ).replace(tzinfo=timezone.utc)
+            ).replace(tzinfo=UTC)
 
-            difference = datetime.now(timezone.utc) - time
+            difference = datetime.now(UTC) - time
             if difference.days > 7:
                 os.remove(log_dir() / each.name)
 
@@ -81,7 +81,7 @@ def init_logs() -> None:
 	System Info:
 	Add Water — An installer for the GNOME theme for Firefox and Thunderbird
 	Version: {VERSION}
-	Time (UTC): {datetime.now(timezone.utc)}
+	Time (UTC): {datetime.now(UTC)}
 	GTK version: {Gtk.MAJOR_VERSION}.{Gtk.MINOR_VERSION}.{Gtk.MICRO_VERSION}
 	ADW version: {Adw.MAJOR_VERSION}.{Adw.MINOR_VERSION}.{Adw.MICRO_VERSION}
 	------------------------------------------------------------------------
