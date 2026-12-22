@@ -1,0 +1,511 @@
+# Türkçe çeviri dosyası.
+# Telif Hakkı (C) 2025 addwater
+# Bu dosya, addwater paketiyle aynı lisans altında dağıtılır.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: addwater\n"
+"Report-Msgid-Bugs-To: https://github.com/largestgithubuseronearth/addwater/issues\n"
+"POT-Creation-Date: 2025-02-10 18:46-0300\n"
+"PO-Revision-Date: 2026-12-22 10:22+0300\n"
+"Last-Translator: Türkçe Çeviri\n"
+"Language-Team: Türkçe\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.10\n"
+
+#. Marka Bilgisi
+#: data/dev.qwery.AddWater.desktop.in:2 data/dev.qwery.AddWater.metainfo.xml.in:10
+msgid "Add Water"
+msgstr "Add Water"
+
+#: data/dev.qwery.AddWater.desktop.in:4 data/dev.qwery.AddWater.metainfo.xml.in:11
+msgid "Keep Firefox in fashion"
+msgstr "Firefox'u modaya uygun tutun"
+
+#: data/dev.qwery.AddWater.desktop.in:8
+msgid "theme;adwaita;firefox;"
+msgstr "tema;adwaita;firefox;"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:13
+msgid ""
+"A utility app to easily install the Firefox GNOME Theme* and automatically update it in the "
+"background. This theme keeps Firefox fashionable within the GNOME design ecosystem, and provides "
+"many helpful features to customize the interface to make browsing even more pleasant:"
+msgstr ""
+"Firefox GNOME Teması*'nı kolayca yüklemek ve arka planda otomatik olarak güncellemek için bir "
+"yardımcı uygulama. Bu tema, Firefox'u GNOME tasarım ekosistemi içinde modaya uygun tutar ve "
+"arayüzü özelleştirmek için birçok yararlı özellik sunarak gezinmeyi daha keyifli hale getirir:"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:16
+msgid "Supports light and dark style, as well as accent colors"
+msgstr "Açık ve koyu stilin yanı sıra vurgu renklerini destekler"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:17 src/apps/firefox/firefox_options.py:11
+msgid "Hide Tab Bar when only one tab is open"
+msgstr "Yalnızca bir sekme açıkken Sekme Çubuğunu gizle"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:18
+msgid "Use an OLED-friendly pitch black for the interface"
+msgstr "Arayüz için OLED dostu zifiri siyah kullanın"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:19
+msgid "Customize Tab Bar position, position of controls, alignment, and more"
+msgstr "Sekme Çubuğu konumunu, kontrollerin konumunu, hizalamayı ve daha fazlasını özelleştirin"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:20
+msgid "Hide redundant microphone, webcam, screen share indicators"
+msgstr "Gereksiz mikrofon, web kamerası ve ekran paylaşımı göstergelerini gizle"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:21
+msgid "Supports Flatpak, Snap, Librewolf, and Floorp variants of Firefox"
+msgstr "Firefox'un Flatpak, Snap, Librewolf ve Floorp varyantlarını destekler"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:23
+msgid ""
+"*The Firefox GNOME Theme itself is independently developed and maintained by Rafael Mardojai CM."
+msgstr ""
+"*Firefox GNOME Teması'nın kendisi bağımsız olarak Rafael Mardojai CM tarafından geliştirilmekte "
+"ve sürdürülmektedir."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:24
+msgid ""
+"The Firefox browser is not included and must be downloaded separately. This project is not "
+"affiliated or endorsed by the Mozilla Foundation. Firefox is a trademark of the Mozilla "
+"Foundation in the U.S. and other countries."
+msgstr ""
+"Firefox tarayıcısı dahil değildir ve ayrı olarak indirilmelidir. Bu proje Mozilla Foundation ile "
+"bağlantılı değildir veya onun tarafından onaylanmamıştır. Firefox, Amerika Birleşik Devletleri "
+"ve diğer ülkelerde Mozilla Foundation'ın ticari markasıdır."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:35
+msgid "Add Water makes it easy to tweak the Firefox GNOME Theme"
+msgstr "Add Water, Firefox GNOME Teması'nda ince ayar yapmayı kolaylaştırır"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:39
+msgid "The interface is clean, beautiful, and stays out of the way"
+msgstr "Arayüz temiz, güzel ve dikkat dağıtmaz"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:43
+msgid "Supports a pure black Top Bar, perfect for OLED screens and dark rooms"
+msgstr "OLED ekranlar ve karanlık odalar için mükemmel olan saf siyah Üst Çubuğu destekler"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:47
+msgid "Supports Accent Colors and multiple positions for Tab and Bookmark Bars"
+msgstr "Vurgu Renklerini ve Sekme ile Yer İmi Çubukları için birden fazla konumu destekler"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:66
+msgid "Adwaita"
+msgstr "Adwaita"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:67
+msgid "theme"
+msgstr "tema"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:68
+msgid "Firefox"
+msgstr "Firefox"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:101 data/dev.qwery.AddWater.metainfo.xml.in:116
+msgid "Add Water:"
+msgstr "Add Water:"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:103
+msgid "Package Format selection has been moved onto the front page"
+msgstr "Paket Biçimi seçimi ana sayfaya taşındı"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:104
+msgid "fix: App would momentarily freeze upon changing Package Format"
+msgstr "düzeltme: Paket Biçimi değiştirildiğinde uygulama kısa süreliğine donuyordu"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:111
+msgid "The Firefox GNOME Theme received two new optional features:"
+msgstr "Firefox GNOME Teması iki yeni isteğe bağlı özellik kazandı:"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:113
+msgid "List of Tabs on Overflow: Only show All Tabs button when many tabs are open"
+msgstr ""
+"Taşma Durumunda Sekme Listesi: Yalnızca çok sayıda sekme açıkken Tüm Sekmeler düğmesini göster"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:114
+msgid "Fullscreen Bookmarks: Show Bookmarks Bar while in Fullscreen"
+msgstr "Tam Ekran Yer İmleri: Tam ekrandayken Yer İmi Çubuğunu göster"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:118
+msgid "Hotfix: App crashes or launches with an empty interface"
+msgstr "Acil düzeltme: Uygulama çöküyor veya boş bir arayüzle açılıyor"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:125
+msgid "Fix: Relaunching app is no longer necessary to switch package format"
+msgstr "Düzeltme: Paket biçimini değiştirmek için uygulamayı yeniden başlatmak artık gerekli değil"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:126
+msgid "Fix: Under certain conditions, app would launch with an empty interface"
+msgstr "Düzeltme: Belirli koşullar altında uygulama boş bir arayüzle açılıyordu"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:127
+msgid "Theme version number is now displayed in the app"
+msgstr "Tema sürüm numarası artık uygulamada görüntüleniyor"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:133
+msgid "Adds support for the two new features the Firefox GNOME Theme received:"
+msgstr "Firefox GNOME Teması'nın kazandığı iki yeni özellik için destek ekler:"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:135
+msgid "Align Tab Titles to Left"
+msgstr "Sekme Başlıklarını Sola Hizala"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:136
+msgid "Tab List Button"
+msgstr "Sekme Listesi Düğmesi"
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:142
+msgid "Added support for CachyOS Browser."
+msgstr "CachyOS Browser için destek eklendi."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:143
+msgid "Under the hood, changes have been made to interface logic to allow for future improvements."
+msgstr ""
+"Arka planda, gelecekteki iyileştirmelere olanak tanımak için arayüz mantığında değişiklikler "
+"yapıldı."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:148
+msgid ""
+"Improved \"About Add Water\" dialog: added release notes, link to troubleshooting help, and "
+"utility to save log files."
+msgstr ""
+"\"Add Water Hakkında\" iletişim kutusu iyileştirildi: sürüm notları, sorun giderme yardımı "
+"bağlantısı ve günlük dosyalarını kaydetme aracı eklendi."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:153
+msgid ""
+"Bugfix: User changes made to UserChrome.css and UserContent.css would be overwritten on install."
+msgstr ""
+"Hata düzeltmesi: Kullanıcının UserChrome.css ve UserContent.css üzerinde yaptığı değişiklikler "
+"yükleme sırasında üzerine yazılıyordu."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:158
+msgid ""
+"Bugfix: User-chosen package format would be overwritten if multiple packages were installed "
+"simultaneously."
+msgstr ""
+"Hata düzeltmesi: Aynı anda birden fazla paket yüklenirse kullanıcının seçtiği paket biçiminin "
+"üzerine yazılıyordu."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:163
+msgid "Fixed bug that prevented finding profile data for Firefox Snap users."
+msgstr "Firefox Snap kullanıcıları için profil verilerinin bulunmasını engelleyen hata düzeltildi."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:168
+msgid "Fixed a bug that overwrote user.js file on every install. Thank you to gxanshu for this."
+msgstr ""
+"Her yüklemede user.js dosyasının üzerine yazan hata düzeltildi. Bunun için gxanshu'ya "
+"teşekkürler."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:171
+msgid "Thank you to bragefuglseth for improving metainfo."
+msgstr "Metainfo'yu iyileştirdiği için bragefuglseth'e teşekkürler."
+
+#: data/dev.qwery.AddWater.metainfo.xml.in:176
+msgid "This is the initial release of Add Water. Let me know what you think."
+msgstr "Bu, Add Water'ın ilk sürümüdür. Ne düşündüğünüzü bana bildirin."
+
+#: data/dev.qwery.AddWater.gschema.xml.in:29
+msgid "Automatically Discover the installed Firefox package format"
+msgstr "Yüklü Firefox paket biçimini otomatik olarak keşfet"
+
+#: data/dev.qwery.AddWater.gschema.xml.in:34
+msgid "Most recently installed version of the firefox gnome theme (Major.Minor.Micro)"
+msgstr "Firefox GNOME temasının en son yüklenen sürümü (Major.Minor.Micro)"
+
+#: data/gtk/addwater-page.ui:15
+msgid "Firefox GNOME Theme"
+msgstr "Firefox GNOME Teması"
+
+#: data/gtk/addwater-page.ui:20
+msgid "Enable Theme"
+msgstr "Temayı Etkinleştir"
+
+#. Çevirmen notu: Firefox profili/hesabı anlamında profil
+#: data/gtk/addwater-page.ui:26
+msgid "Profile"
+msgstr "Profil"
+
+#: data/gtk/addwater-page.ui:27
+msgid "Select profile to apply changes toward"
+msgstr "Değişikliklerin uygulanacağı profili seçin"
+
+#. Çevirmen notu: Kullanıcının Firefox'u nasıl yüklediğini belirtir (paket yöneticisi, Flatpak, Snap vb.)
+#: data/gtk/addwater-page.ui:37
+msgid "Package Format"
+msgstr "Paket Biçimi"
+
+#: data/gtk/addwater-page.ui:38
+msgid "Profile data not found at selected location"
+msgstr "Seçilen konumda profil verisi bulunamadı"
+
+#: data/gtk/addwater-page.ui:43
+msgid "Automatically Discover"
+msgstr "Otomatik Keşfet"
+
+#: data/gtk/addwater-page.ui:60
+msgid "Confirm your changes?"
+msgstr "Değişikliklerinizi onaylıyor musunuz?"
+
+#: data/gtk/addwater-page.ui:70
+msgid "Discard"
+msgstr "Vazgeç"
+
+#: data/gtk/addwater-page.ui:80
+msgid "Apply"
+msgstr "Uygula"
+
+#: data/gtk/help-overlay.ui:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Genel"
+
+#: data/gtk/help-overlay.ui:14
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Kısayolları Göster"
+
+#: data/gtk/help-overlay.ui:20
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Çık"
+
+#: data/gtk/preferences.ui:13
+msgid "Update in Background"
+msgstr "Arka Planda Güncelle"
+
+#: data/gtk/preferences.ui:14
+msgid "Automatically check for updates at login"
+msgstr "Oturum açılışında güncellemeleri otomatik olarak denetle"
+
+#. Çevirmen notu: Bu, güvenli olmayabilecek seçenekleri ifade eder.
+#: data/gtk/preferences.ui:21
+msgid "Danger Zone"
+msgstr "Tehlikeli Bölge"
+
+#: data/gtk/preferences.ui:22
+msgid ""
+"Remove the theme from all known profiles and reset Add Water to its default state. Any custom "
+"changes made to your user.js file will remain after a reset."
+msgstr ""
+"Temayı bilinen tüm profillerden kaldırın ve Add Water'ı varsayılan durumuna sıfırlayın. user.js "
+"dosyanızda yaptığınız tüm özel değişiklikler sıfırlama sonrasında korunacaktır."
+
+#: data/gtk/preferences.ui:25
+msgid "Reset and Close App"
+msgstr "Sıfırla ve Uygulamayı Kapat"
+
+#: data/gtk/window.ui:19
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+#: data/gtk/window.ui:34
+msgid "_Preferences"
+msgstr "_Tercihler"
+
+#: data/gtk/window.ui:38
+msgid "_Keyboard Shortcuts"
+msgstr "_Klavye Kısayolları"
+
+#: data/gtk/window.ui:42
+msgid "_About Add Water"
+msgstr "Add Water _Hakkında"
+
+#: src/window.py:107
+msgid "Open Help Page"
+msgstr "Yardım Sayfasını Aç"
+
+#. Çevirmen notu: {} yerine uygulama adı ("Firefox" veya "Thunderbird") gelecektir.
+#: src/window.py:114
+msgid "{} Profile Data Not Found"
+msgstr "{} Profil Verisi Bulunamadı"
+
+#. Çevirmen notu: {} yerine uygulama adı ("Firefox" veya "Thunderbird") gelecektir.
+#: src/window.py:116
+msgid "Please ensure {} is installed and Add Water has permission to access your profiles"
+msgstr ""
+"Lütfen {} uygulamasının yüklü olduğundan ve Add Water'ın profillerinize erişim izni olduğundan "
+"emin olun"
+
+#. Çevirmen notu: Buraya "Adınız https://www.siteniz.com" veya "Adınız" yazın.
+#: src/window.py:169
+msgid "translator-credits"
+msgstr "türkçe tercüme"
+
+#. Çevirmen notu: Bunu bir isim listesi izler.
+#: src/window.py:174
+msgid "Theme Created and Maintained by"
+msgstr "Tema Şunun Tarafından Oluşturuldu ve Sürdürüldü"
+
+#: src/preferences.py:76
+msgid "Checking for theme updates"
+msgstr "Tema güncellemeleri denetleniyor"
+
+#: src/page.py:96
+msgid "Checking for updates..."
+msgstr "Güncellemeler denetleniyor..."
+
+#. Çevirmen notu: {} yerine bir sürüm numarası gelecektir.
+#: src/page.py:108
+msgid "Updated theme to v{}"
+msgstr "Tema v{} sürümüne güncellendi"
+
+#: src/page.py:110
+msgid "Failed to check for updates due to a network issue"
+msgstr "Ağ sorunu nedeniyle güncellemeler denetlenemedi"
+
+#: src/page.py:112
+msgid "Failed to check for updates. Please try again later."
+msgstr "Güncellemeler denetlenemedi. Lütfen daha sonra tekrar deneyin."
+
+#: src/page.py:114
+msgid "Unknown error has occurred. Please report this to developer."
+msgstr "Bilinmeyen bir hata oluştu. Lütfen bunu geliştiriciye bildirin."
+
+#: src/page.py:135
+msgid "Installed Theme. Restart Firefox to see changes."
+msgstr "Tema yüklendi. Değişiklikleri görmek için Firefox'u yeniden başlatın."
+
+#: src/page.py:139
+msgid "Removed Theme. Restart Firefox to see changes."
+msgstr "Tema kaldırıldı. Değişiklikleri görmek için Firefox'u yeniden başlatın."
+
+#: src/page.py:143
+msgid "Installation failed"
+msgstr "Yükleme başarısız"
+
+#: src/page.py:155
+msgid "Changes reverted"
+msgstr "Değişiklikler geri alındı"
+
+#: src/page.py:239
+msgid "Not installed"
+msgstr "Yüklü değil"
+
+#. Çevirmen notu: {} yerine bir sürüm numarası (örnek: v132) veya bir durum mesajı gelecektir.
+#: src/page.py:243
+msgid "Firefox GNOME Theme — {}"
+msgstr "Firefox GNOME Teması — {}"
+
+#: src/apps/firefox/firefox_options.py:5
+msgid "Tab Position"
+msgstr "Sekme Konumu"
+
+#: src/apps/firefox/firefox_options.py:10
+msgid "Hide Single Tab"
+msgstr "Tek Sekmeyi Gizle"
+
+#: src/apps/firefox/firefox_options.py:12
+msgid ""
+"Consider placing the New Tab button near the Search Bar. Otherwise it may get lost when only one "
+"tab is open."
+msgstr ""
+"Yeni Sekme düğmesini Arama Çubuğu'nun yakınına yerleştirmeyi düşünün. Aksi takdirde yalnızca bir "
+"sekme açıkken kaybolabilir."
+
+#: src/apps/firefox/firefox_options.py:18
+msgid "Standard Tab Width"
+msgstr "Standart Sekme Genişliği"
+
+#: src/apps/firefox/firefox_options.py:19
+msgid "Use same tab width as standard Firefox"
+msgstr "Standart Firefox ile aynı sekme genişliğini kullan"
+
+#: src/apps/firefox/firefox_options.py:26
+msgid "Swap Tab Close Button"
+msgstr "Sekme Kapatma Düğmesini Yer Değiştir"
+
+#: src/apps/firefox/firefox_options.py:27
+msgid "Place Close Tab button on opposite side from window controls"
+msgstr "Sekme Kapat düğmesini pencere kontrollerinin karşı tarafına yerleştir"
+
+#: src/apps/firefox/firefox_options.py:34
+msgid "Bookmarks Toolbar Under Tabs"
+msgstr "Yer İmi Araç Çubuğu Sekmelerin Altında"
+
+#: src/apps/firefox/firefox_options.py:35
+msgid "Place Bookmarks Bar underneath Tab Bar"
+msgstr "Yer İmi Çubuğunu Sekme Çubuğu'nun altına yerleştir"
+
+#: src/apps/firefox/firefox_options.py:42
+msgid "Tabs as Headerbar"
+msgstr "Sekmeler Başlık Çubuğu Olarak"
+
+#: src/apps/firefox/firefox_options.py:43
+msgid "Place Tab Bar at top of window"
+msgstr "Sekme Çubuğu'nu pencerenin en üstüne yerleştir"
+
+#: src/apps/firefox/firefox_options.py:44
+msgid "Enabling with \"Hide Single Tab\" will show a Title Bar when only one tab is open"
+msgstr ""
+"\"Tek Sekmeyi Gizle\" ile etkinleştirildiğinde yalnızca bir sekme açıkken bir Başlık Çubuğu "
+"gösterilir"
+
+#: src/apps/firefox/firefox_options.py:50
+msgid "Left-Aligned Titles"
+msgstr "Sola Hizalanmış Başlıklar"
+
+#: src/apps/firefox/firefox_options.py:51
+msgid "Align tab title to left"
+msgstr "Sekme başlığını sola hizala"
+
+#: src/apps/firefox/firefox_options.py:58
+msgid "Tab Behavior"
+msgstr "Sekme Davranışı"
+
+#: src/apps/firefox/firefox_options.py:63
+msgid "Active Tab Contrast"
+msgstr "Etkin Sekme Kontrastı"
+
+#: src/apps/firefox/firefox_options.py:64
+msgid "Add more visual contrast to the active tab"
+msgstr "Etkin sekmeye daha fazla görsel kontrast ekle"
+
+#: src/apps/firefox/firefox_options.py:71
+msgid "Close Only Selected Tabs"
+msgstr "Yalnızca Seçili Sekmeleri Kapat"
+
+#: src/apps/firefox/firefox_options.py:72
+msgid "Only show the Close Tab button on the active tab"
+msgstr "Sekme Kapat düğmesini yalnızca etkin sekmede göster"
+
+#: src/apps/firefox/firefox_options.py:79
+msgid "Symbolic Tab Icons"
+msgstr "Sembolik Sekme Simgeleri"
+
+#: src/apps/firefox/firefox_options.py:80
+msgid "Make all tab icons appear similar to symbolic icons"
+msgstr "Tüm sekme simgelerini sembolik simgelere benzer şekilde göster"
+
+#: src/apps/firefox/firefox_options.py:87
+msgid "List of Tabs"
+msgstr "Sekme Listesi"
+
+#: src/apps/firefox/firefox_options.py:88
+msgid "Always show All Tabs button"
+msgstr "Tüm Sekmeler düğmesini her zaman göster"
+
+#: src/apps/firefox/firefox_options.py:95
+msgid "List of Tabs on Overflow"
+msgstr "Taşma Durumunda Sekme Listesi"
+
+#: src/apps/firefox/firefox_options.py:96
+msgid "Only show All Tabs button when many tabs are open"
+msgstr "Tüm Sekmeler düğmesini yalnızca çok sayıda sekme açıkken göster"
+
+#: src/apps/firefox/firefox_options.py:108
+msgid "Hide Privacy Indicators"
+msgstr "Gizlilik Göstergelerini Gizle"
+
+#: src/apps/firefox/firefox_options.py:109
+msgid "Hide microphone, screen share indicators"
+msgstr "Mikrofon ve ekran paylaşımı göstergelerini gizle"
