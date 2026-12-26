@@ -2,33 +2,31 @@
 # Copyright (C) 2026 Add Water's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Add Water package.
 # Ramal Rəhimov <jhoaluman@gmail.com>, 2026.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Add Water\n"
 "Report-Msgid-Bugs-To: https://github.com/largestgithubuseronearth/addwater/issues/\n"
-"POT-Creation-Date: 2026-06-21 20:18+0000\n"
-"PO-Revision-Date: 2026-09-20 17:40+0300\n"
-"Last-Translator: Ramal Rəhimov <jhoaluman@gmail.com>\n"
-"Language-Team: Azerbaijani <contact@azelinux.com>\n"
+"POT-Creation-Date: 2026-12-18 00:46+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Google Antigravity / Gtranslator\n"
 
 #: data/dev.qwery.AddWater.desktop.in:2
 msgid "Add Water"
 msgstr "Add Water"
 
-#: data/dev.qwery.AddWater.desktop.in:4
-#: data/dev.qwery.AddWater.metainfo.xml.in:11
+#: data/dev.qwery.AddWater.desktop.in:4 data/dev.qwery.AddWater.metainfo.xml.in:11
 msgid "Keep Firefox in fashion"
 msgstr "Firefox-u dəbdə saxlayın"
 
-#. Translators: Keywords to search for this app. Ensure each is separated with
-#. a semi-colon and the list ends with one too.
+#. Translators: Keywords to search for this app. Ensure each is separated with a semi-colon and the list ends with one too.
 #: data/dev.qwery.AddWater.desktop.in:9
 msgid "theme;adwaita;firefox;"
 msgstr "mövzu;adwaita;firefox;"
@@ -42,30 +40,18 @@ msgid "Automatically Discover the installed Firefox package format"
 msgstr "Quraşdırılmış Firefox paket formatını avtomatik aşkar et"
 
 #: data/dev.qwery.AddWater.gschema.xml.in:40
-msgid ""
-"Most recently installed version of the firefox gnome theme "
-"(Major.Minor.Micro)"
-msgstr ""
-"Firefox GNOME mövzusunun ən son quraşdırılmış versiyası (Əsas.Kiçik.Mikro)"
+msgid "Most recently installed version of the firefox gnome theme (Major.Minor.Micro)"
+msgstr "Firefox GNOME mövzusunun ən son quraşdırılmış versiyası (Əsas.Kiçik.Mikro)"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:13
-msgid ""
-"A utility app to easily install the Firefox GNOME Theme* and automatically "
-"update it in the background. This theme keeps Firefox fashionable within the"
-" GNOME design ecosystem, and provides many helpful features to customize the"
-" interface to make browsing even more pleasant:"
-msgstr ""
-"Firefox GNOME Mövzusunu* asanlıqla quraşdırmaq və arxa planda avtomatik "
-"yeniləmək üçün faydalı bir tətbiq. Bu mövzu Firefox-u GNOME dizayn "
-"ekosistemi ilə uyğun və dəbli saxlayır və brauzinqi daha xoş etmək üçün "
-"interfeysi fərdiləşdirmək üçün bir çox faydalı funksiyalar təmin edir:"
+msgid "A utility app to easily install the Firefox GNOME Theme* and automatically update it in the background. This theme keeps Firefox fashionable within the GNOME design ecosystem, and provides many helpful features to customize the interface to make browsing even more pleasant:"
+msgstr "Firefox GNOME Mövzusunu* asanlıqla quraşdırmaq və arxa planda avtomatik yeniləmək üçün faydalı bir tətbiq. Bu mövzu Firefox-u GNOME dizayn ekosistemi ilə uyğun və dəbli saxlayır və brauzinqi daha xoş etmək üçün interfeysi fərdiləşdirmək üçün bir çox faydalı funksiyalar təmin edir:"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:16
 msgid "Supports light and dark style, as well as accent colors"
 msgstr "Açıq və qaranlıq üslubları, həmçinin vurğu rənglərini dəstəkləyir"
 
-#: data/dev.qwery.AddWater.metainfo.xml.in:17
-#: src/apps/firefox/firefox_options.py:12
+#: data/dev.qwery.AddWater.metainfo.xml.in:17 src/apps/firefox/firefox_options.py:11
 msgid "Hide Tab Bar when only one tab is open"
 msgstr "Yalnız bir tab açıq olduqda tab panelini gizlət"
 
@@ -75,37 +61,23 @@ msgstr "İnterfeys üçün OLED-dostu tam qara rəng istifadə edin"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:19
 msgid "Customize Tab Bar position, position of controls, alignment, and more"
-msgstr ""
-"Tab panelinin yerini, idarəetmələrin mövqeyini, düzülüşü və daha çoxunu "
-"fərdiləşdirin"
+msgstr "Tab panelinin yerini, idarəetmələrin mövqeyini, düzülüşü və daha çoxunu fərdiləşdirin"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:20
 msgid "Hide redundant microphone, webcam, screen share indicators"
-msgstr ""
-"Lazımsız mikrofon, veb-kamera və ekran paylaşımı göstəricilərini gizlət"
+msgstr "Lazımsız mikrofon, veb-kamera və ekran paylaşımı göstəricilərini gizlət"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:21
 msgid "Supports Flatpak, Snap, Librewolf, and Floorp variants of Firefox"
-msgstr ""
-"Firefox-un Flatpak, Snap, Librewolf və Floorp variantlarını dəstəkləyir"
+msgstr "Firefox-un Flatpak, Snap, Librewolf və Floorp variantlarını dəstəkləyir"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:23
-msgid ""
-"*The Firefox GNOME Theme itself is independently developed and maintained by"
-" Rafael Mardojai CM."
-msgstr ""
-"*Firefox GNOME Mövzusu özü Rafael Mardojai CM tərəfindən müstəqil olaraq "
-"hazırlanır və saxlanılır."
+msgid "*The Firefox GNOME Theme itself is independently developed and maintained by Rafael Mardojai CM."
+msgstr "*Firefox GNOME Mövzusu özü Rafael Mardojai CM tərəfindən müstəqil olaraq hazırlanır və saxlanılır."
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:24
-msgid ""
-"The Firefox browser is not included and must be downloaded separately. This "
-"project is not affiliated or endorsed by the Mozilla Foundation. Firefox is "
-"a trademark of the Mozilla Foundation in the U.S. and other countries."
-msgstr ""
-"Firefox brauzeri daxil deyil və ayrıca yüklənməlidir. Bu layihə Mozilla "
-"Fondu ilə əlaqəli deyil və onun tərəfindən dəstəklənmir. Firefox ABŞ və "
-"digər ölkələrdə Mozilla Fondunun ticarət nişanıdır."
+msgid "The Firefox browser is not included and must be downloaded separately. This project is not affiliated or endorsed by the Mozilla Foundation. Firefox is a trademark of the Mozilla Foundation in the U.S. and other countries."
+msgstr "Firefox səyyahı daxil deyil və ayrıca yüklənməlidir. Bu layihə Mozilla Fondu ilə əlaqəli deyil və onun tərəfindən dəstəklənmir. Firefox ABŞ və digər ölkələrdə Mozilla Fondunun ticarət nişanıdır."
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:35
 msgid "Add Water makes it easy to tweak the Firefox GNOME Theme"
@@ -117,16 +89,11 @@ msgstr "İnterfeys təmiz, gözəl və istifadəçinin yolunda maneə yaratmır"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:43
 msgid "Supports a pure black Top Bar, perfect for OLED screens and dark rooms"
-msgstr ""
-"OLED ekranlar və qaranlıq otaqlar üçün mükəmməl olan tam qara üst paneli "
-"dəstəkləyir"
+msgstr "OLED ekranlar və qaranlıq otaqlar üçün mükəmməl olan tam qara üst paneli dəstəkləyir"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:47
-msgid ""
-"Supports Accent Colors and multiple positions for Tab and Bookmark Bars"
-msgstr ""
-"Vurğu rənglərini və tab və əlfəcin panelləri üçün çoxsaylı mövqeləri "
-"dəstəkləyir"
+msgid "Supports Accent Colors and multiple positions for Tab and Bookmark Bars"
+msgstr "Vurğu rənglərini və tab və əlfəcin panelləri üçün çoxsaylı mövqeləri dəstəkləyir"
 
 #: data/dev.qwery.AddWater.metainfo.xml.in:68
 msgid "Adwaita"
@@ -182,14 +149,8 @@ msgid "Danger Zone"
 msgstr "Təhlükə Zonası"
 
 #: data/gtk/preferences.ui:31
-msgid ""
-"Remove the theme from all known profiles and reset Add Water to its default "
-"state. Any custom changes made to your user.js file will remain after a "
-"reset."
-msgstr ""
-"Bütün məlum profillərdən mövzunu silin və Add Water tətbiqini standart "
-"vəziyyətinə sıfırlayın. user.js faylınızda edilən hər hansı fərdi "
-"dəyişikliklər sıfırlamadan sonra qalacaq."
+msgid "Remove the theme from all known profiles and reset Add Water to its default state. Any custom changes made to your user.js file will remain after a reset."
+msgstr "Bütün məlum profillərdən mövzunu silin və Add Water tətbiqini standart vəziyyətinə sıfırlayın. user.js faylınızda edilən hər hansı fərdi dəyişikliklər sıfırlamadan sonra qalacaq."
 
 #: data/gtk/preferences.ui:34
 msgid "Reset and Close App"
@@ -212,286 +173,266 @@ msgstr "Ümumi"
 #: data/gtk/shortcuts-dialog.ui:9
 msgctxt "shortcut window"
 msgid "Show Shortcuts"
-msgstr "Qısayolları Göstər"
+msgstr "Qısayolları göstər"
 
 #: data/gtk/shortcuts-dialog.ui:15
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Çıx"
 
+#: data/gtk/theme-pref-switch.ui:16
+msgid "More Information"
+msgstr "Daha çox məlumat"
+
 #: data/gtk/window.ui:39
 msgid "Main Menu"
-msgstr "Əsas Menyu"
+msgstr "Əsas menyu"
 
 #: data/gtk/window.ui:67
 msgid "_Preferences"
-msgstr "_Tənzimləmələr"
+msgstr "_Seçimlər"
 
 #: data/gtk/window.ui:71
 msgid "_Keyboard Shortcuts"
-msgstr "_Klaviatura Qısayolları"
+msgstr "_Klaviatura qısayolları"
 
 #: data/gtk/window.ui:75
 msgid "_About Add Water"
 msgstr "Add Water _haqqında"
 
-#: src/apps/firefox/firefox_options.py:6
+#: src/apps/firefox/firefox_options.py:5
 msgid "Tab Position"
 msgstr "Tab Mövqeyi"
 
-#: src/apps/firefox/firefox_options.py:11
+#: src/apps/firefox/firefox_options.py:10
 msgid "Hide Single Tab"
 msgstr "Tək Tabı Gizlət"
 
-#: src/apps/firefox/firefox_options.py:14
-msgid ""
-"Consider placing the New Tab button near the Search Bar. Otherwise it may "
-"get lost when only one tab is open."
-msgstr ""
-"Yeni Tab düyməsini Axtarış Panelinin yaxınlığına yerləşdirməyi düşünün. Əks "
-"halda, yalnız bir tab açıq olduqda itkin düşə bilər."
+#: src/apps/firefox/firefox_options.py:13
+msgid "Consider placing the New Tab button near the Search Bar. Otherwise it may get lost when only one tab is open."
+msgstr "Yeni Tab düyməsini Axtarış Panelinin yaxınlığına yerləşdirməyi düşünün. Əks halda, yalnız bir tab açıq olduqda itkin düşə bilər."
 
-#: src/apps/firefox/firefox_options.py:21
+#: src/apps/firefox/firefox_options.py:20
 msgid "Standard Tab Width"
 msgstr "Standart Tab Eni"
 
-#: src/apps/firefox/firefox_options.py:22
+#: src/apps/firefox/firefox_options.py:21
 msgid "Use same tab width as standard Firefox"
 msgstr "Standart Firefox ilə eyni tab enini istifadə et"
 
-#: src/apps/firefox/firefox_options.py:29
+#: src/apps/firefox/firefox_options.py:28
 msgid "Swap Tab Close Button"
 msgstr "Tab Bağlama Düyməsini Dəyişdir"
 
-#: src/apps/firefox/firefox_options.py:31
+#: src/apps/firefox/firefox_options.py:30
 msgid "Place Close Tab button on opposite side from window controls"
 msgstr "Tab Bağlama düyməsini pəncərə idarəetmələrindən əks tərəfə yerləşdir"
 
-#: src/apps/firefox/firefox_options.py:39
+#: src/apps/firefox/firefox_options.py:38
 msgid "Bookmarks Toolbar Under Tabs"
 msgstr "Əlfəcin Paneli Tabların Altında"
 
-#: src/apps/firefox/firefox_options.py:40
+#: src/apps/firefox/firefox_options.py:39
 msgid "Place Bookmarks Bar underneath Tab Bar"
 msgstr "Əlfəcin Panelini Tab Panelinin altına yerləşdir"
 
-#: src/apps/firefox/firefox_options.py:47
+#: src/apps/firefox/firefox_options.py:46
 msgid "Tabs as Headerbar"
 msgstr "Tablar Başlıq Paneli Kimi"
 
-#: src/apps/firefox/firefox_options.py:48
+#: src/apps/firefox/firefox_options.py:47
 msgid "Place Tab Bar at top of window"
 msgstr "Tab Panelini pəncərənin yuxarısına yerləşdir"
 
-#: src/apps/firefox/firefox_options.py:50
-msgid ""
-"Enabling with \"Hide Single Tab\" will show a Title Bar when only one tab is"
-" open"
-msgstr ""
-"\"Tək Tabı Gizlət\" ilə aktivləşdirildikdə, yalnız bir tab açıq olduqda "
-"Başlıq Paneli göstəriləcək"
+#: src/apps/firefox/firefox_options.py:49
+msgid "Enabling with \"Hide Single Tab\" will show a Title Bar when only one tab is open"
+msgstr "\"Tək Tabı Gizlət\" ilə aktivləşdirildikdə, yalnız bir tab açıq olduqda Başlıq Paneli göstəriləcək"
 
-#: src/apps/firefox/firefox_options.py:57
+#: src/apps/firefox/firefox_options.py:56
 msgid "Left-Aligned Titles"
 msgstr "Sola Hizalı Başlıqlar"
 
-#: src/apps/firefox/firefox_options.py:58
+#: src/apps/firefox/firefox_options.py:57
 msgid "Align tab title to left"
 msgstr "Tab başlığını sola hizala"
 
-#: src/apps/firefox/firefox_options.py:65
+#: src/apps/firefox/firefox_options.py:64
 msgid "Tab Behavior"
 msgstr "Tab Davranışı"
 
-#: src/apps/firefox/firefox_options.py:70
+#: src/apps/firefox/firefox_options.py:69
 msgid "Active Tab Contrast"
 msgstr "Aktiv Tab Kontrastı"
 
-#: src/apps/firefox/firefox_options.py:71
+#: src/apps/firefox/firefox_options.py:70
 msgid "Add more visual contrast to the active tab"
 msgstr "Aktiv tabda daha çox vizual kontrast əlavə et"
 
-#: src/apps/firefox/firefox_options.py:78
+#: src/apps/firefox/firefox_options.py:77
 msgid "Close Only Selected Tabs"
 msgstr "Yalnız Seçilmiş Tabları Bağla"
 
-#: src/apps/firefox/firefox_options.py:79
+#: src/apps/firefox/firefox_options.py:78
 msgid "Only show the Close Tab button on the active tab"
 msgstr "Tab Bağlama düyməsini yalnız aktiv tabda göstər"
 
-#: src/apps/firefox/firefox_options.py:86
+#: src/apps/firefox/firefox_options.py:85
 msgid "Symbolic Tab Icons"
-msgstr "Simvolik Tab İkonları"
+msgstr "Simvolik Tab Nişanları"
 
-#: src/apps/firefox/firefox_options.py:87
+#: src/apps/firefox/firefox_options.py:86
 msgid "Make all tab icons appear similar to symbolic icons"
-msgstr "Bütün tab ikonlarını simvolik ikonlara bənzər et"
+msgstr "Bütün tab nişanlarını simvolik nişanlara bənzər et"
 
-#: src/apps/firefox/firefox_options.py:94
+#: src/apps/firefox/firefox_options.py:93
 msgid "List of Tabs"
 msgstr "Tab Siyahısı"
 
-#: src/apps/firefox/firefox_options.py:95
+#: src/apps/firefox/firefox_options.py:94
 msgid "Always show All Tabs button"
 msgstr "Həmişə Bütün Tablar düyməsini göstər"
 
-#: src/apps/firefox/firefox_options.py:102
+#: src/apps/firefox/firefox_options.py:101
 msgid "List of Tabs on Overflow"
 msgstr "Daşma Zamanı Tab Siyahısı"
 
-#: src/apps/firefox/firefox_options.py:103
+#: src/apps/firefox/firefox_options.py:102
 msgid "Only show All Tabs button when many tabs are open"
 msgstr "Yalnız çox tab açıq olduqda Bütün Tablar düyməsini göstər"
 
-#: src/apps/firefox/firefox_options.py:115
+#: src/apps/firefox/firefox_options.py:109
+msgid "Style"
+msgstr "Tərz"
+
+#: src/apps/firefox/firefox_options.py:114
 msgid "Hide Privacy Indicators"
 msgstr "Məxfilik Göstəricilərini Gizlət"
 
-#: src/apps/firefox/firefox_options.py:116
+#: src/apps/firefox/firefox_options.py:115
 msgid "Hide microphone, screen share, and camera warnings"
 msgstr "Mikrofon, ekran paylaşımı və kamera xəbərdarlıqlarını gizlət"
 
-#: src/apps/firefox/firefox_options.py:118
+#: src/apps/firefox/firefox_options.py:117
 msgid "GNOME will still show these privacy indicators in the Top Bar"
 msgstr "GNOME hələ də bu məxfilik göstəricilərini Üst Paneldə göstərəcək"
 
-#: src/apps/firefox/firefox_options.py:125
+#: src/apps/firefox/firefox_options.py:124
 msgid "True Black Dark Theme"
 msgstr "Həqiqi Qara Qaranlıq Mövzu"
 
-#: src/apps/firefox/firefox_options.py:127
+#: src/apps/firefox/firefox_options.py:126
 msgid "Use an OLED-friendly, deep black when dark theme is enabled"
 msgstr "Qaranlıq mövzu aktivləşdirildikdə OLED-dostu, dərin qara istifadə et"
 
-#: src/apps/firefox/firefox_options.py:135
+#: src/apps/firefox/firefox_options.py:134
 msgid "No Themed Icons"
-msgstr "Mövzulu İkonlar Yoxdur"
+msgstr "Mövzulu Nişanlar Yoxdur"
 
-#: src/apps/firefox/firefox_options.py:137
+#: src/apps/firefox/firefox_options.py:136
 msgid "Use standard Firefox icons instead of Adwaita-styled icons"
-msgstr ""
-"Adwaita üslublu ikonlar əvəzinə standart Firefox ikonlarını istifadə et"
+msgstr "Adwaita üslublu nişanlar əvəzinə standart Firefox nişanlarını istifadə et"
 
-#: src/apps/firefox/firefox_options.py:145
+#: src/apps/firefox/firefox_options.py:144
 msgid "Fullscreen Bookmarks"
 msgstr "Tam Ekran Əlfəcinləri"
 
-#: src/apps/firefox/firefox_options.py:146
+#: src/apps/firefox/firefox_options.py:145
 msgid "Show Bookmarks bar while in fullscreen"
 msgstr "Tam ekranda olarkən Əlfəcin Panelini göstər"
 
-#: src/gui/option_factory.py:87
-msgid "More Information"
-msgstr "Ətraflı Məlumat"
-
-#: src/gui/preferences.py:83
+#: src/gui/preferences.py:75
 msgid "Checking for theme updates"
 msgstr "Mövzu yeniləmələri yoxlanılır"
 
-#: src/utils/background.py:98
-msgid "Theme updated"
-msgstr "Mövzu yeniləndi"
-
-#: src/utils/background.py:99
-msgid "Firefox GNOME Theme Updated"
-msgstr "Firefox GNOME Mövzusu Yeniləndi"
-
-#: src/utils/background.py:101
-msgid "Theme Update Failed"
-msgstr "Mövzu Yenilənməsi Uğursuz Oldu"
-
-#: src/utils/background.py:102
-msgid "Could not check for theme updates due to a network issue"
-msgstr "Şəbəkə problemi səbəbindən mövzu yeniləmələri yoxlanıla bilmədi"
-
-#: src/utils/background.py:104
-msgid "Theme Installation failed"
-msgstr "Mövzu Quraşdırılması Uğursuz Oldu"
-
-#: src/utils/background.py:105
-msgid "A theme update was downloaded but installation failed"
-msgstr "Mövzu yeniləməsi yükləndi, lakin quraşdırma uğursuz oldu"
-
-#: src/page.py:78
+#: src/page.py:73
 msgid "Checking for updates..."
 msgstr "Yeniləmələr yoxlanılır..."
 
 #. Translators: {} will be replaced by a version number (example: "v126.5.65")
-#: src/page.py:93
+#: src/page.py:88
 #, python-brace-format
 msgid "Updated theme to {}"
 msgstr "Mövzu {} versiyasına yeniləndi"
 
-#: src/page.py:95
+#: src/page.py:90
 msgid "Failed to check for updates due to a network issue"
 msgstr "Şəbəkə problemi səbəbindən yeniləmələr yoxlanıla bilmədi"
 
-#: src/page.py:97
+#: src/page.py:92
 msgid "Failed to check for updates. Please try again later."
-msgstr ""
-"Yeniləmələr yoxlanıla bilmədi. Zəhmət olmasa daha sonra yenidən cəhd edin."
+msgstr "Yeniləmələr yoxlanıla bilmədi. Zəhmət olmasa daha sonra yenidən cəhd edin."
 
-#: src/page.py:99
+#: src/page.py:94
 msgid "Unknown error has occurred. Please report this to developer."
 msgstr "Naməlum xəta baş verdi. Zəhmət olmasa bunu tərtibatçıya bildirin."
 
-#: src/page.py:117
+#: src/page.py:112
 msgid "Installed Theme. Restart Firefox to see changes."
-msgstr ""
-"Mövzu quraşdırıldı. Dəyişiklikləri görmək üçün Firefox-u yenidən başladın."
+msgstr "Mövzu quraşdırıldı. Dəyişiklikləri görmək üçün Firefox-u yenidən başladın."
 
-#: src/page.py:123
+#: src/page.py:118
 msgid "Removed Theme. Restart Firefox to see changes."
 msgstr "Mövzu silindi. Dəyişiklikləri görmək üçün Firefox-u yenidən başladın."
 
-#: src/page.py:126
+#: src/page.py:121
 msgid "Installation failed"
 msgstr "Quraşdırma uğursuz oldu"
 
-#: src/page.py:132
+#: src/page.py:127
 msgid "Changes reverted"
 msgstr "Dəyişikliklər geri qaytarıldı"
 
-#. Translators: {} will be replaced with a version number (example: v132) or a
-#. status message
-#: src/page.py:238
+#. Translators: {} will be replaced with a version number (example: v132) or a status message
+#: src/page.py:222
 #, python-brace-format
 msgid "Firefox GNOME Theme — {}"
 msgstr "Firefox GNOME Mövzusu — {}"
 
-#: src/page.py:242
+#: src/page.py:226
 msgid "Not installed"
 msgstr "Quraşdırılmayıb"
 
-#. Translators: Replace this with "Your Name https://www.your-website.com" or
-#. "Your Name <your-email@example.com>"
-#: src/window.py:129
+#: src/utils/background.py:97
+msgid "Theme updated"
+msgstr "Mövzu yeniləndi"
+
+#: src/utils/background.py:98
+msgid "Firefox GNOME Theme Updated"
+msgstr "Firefox GNOME Mövzusu Yeniləndi"
+
+#: src/utils/background.py:100
+msgid "Theme Update Failed"
+msgstr "Mövzu Yenilənməsi Uğursuz Oldu"
+
+#: src/utils/background.py:101
+msgid "Could not check for theme updates due to a network issue"
+msgstr "Şəbəkə problemi səbəbindən mövzu yeniləmələri yoxlanıla bilmədi"
+
+#: src/utils/background.py:103
+msgid "Theme Installation failed"
+msgstr "Mövzu Quraşdırılması Uğursuz Oldu"
+
+#: src/utils/background.py:104
+msgid "A theme update was downloaded but installation failed"
+msgstr "Mövzu yeniləməsi yükləndi, lakin quraşdırma uğursuz oldu"
+
+#. Translators: Replace this with "Your Name https://www.your-website.com" or "Your Name <your-email@example.com>"
+#: src/window.py:126
 msgid "translator-credits"
-msgstr "Ramal Rəhimov <jhoaluman@gmail.com>"
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>, 2026"
 
 #. Translator: This is followed by a list of names
-#: src/window.py:132
+#: src/window.py:129
 msgid "Theme Created and Maintained by"
 msgstr "Mövzu Yaradılıb və Saxlanılır"
 
-#. Translators: {} will be replaced with the app name ("Firefox" or
-#. "Thunderbird")
-#: src/window.py:150
+#. Translators: {} will be replaced with the app name ("Firefox" or "Thunderbird")
+#: src/window.py:147
 #, python-brace-format
 msgid "{} Profile Data Not Found"
 msgstr "{} Profil Məlumatları Tapılmadı"
 
-#: src/window.py:153
+#: src/window.py:150
 #, python-brace-format
-msgid ""
-"Please ensure {} is installed and Add Water has permission to access your "
-"profiles"
-msgstr ""
-"{} quraşdırıldığından və Add Water tətbiqinin profillərinizə giriş icazəsi "
-"olduğundan əmin olun"
-
-#~ msgid "Automatically Discover"
-#~ msgstr "Avtomatik Aşkar Et"
-
-#~ msgid "Open Help Page"
-#~ msgstr "Kömək Səhifəsini Aç"
+msgid "Please ensure {} is installed and Add Water has permission to access your profiles"
+msgstr "{} quraşdırıldığından və Add Water tətbiqinin profillərinizə giriş icazəsi olduğundan əmin olun"
